@@ -59,3 +59,7 @@ Running `run_equivalent_basis.py` on the development data reproduces `results/be
 ## Contact
 
 Jaime Jamett Rojas, Universidad de Valparaíso — jaime.jamett@uv.cl
+
+## License
+
+Code: MIT License (see LICENSE). The license does not cover the surveillance data, which are not distributed.
