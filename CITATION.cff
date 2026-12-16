@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "TSC_FSS: code and aggregated results for a causal model based on Takagi-Sugeno fuzzy rules for heterogeneous exposure effects, applied to drinking water nitrate"
+type: software
+version: 1.0.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/JJamett127/TSC_FSS"
+keywords:
+  - Takagi-Sugeno fuzzy model
+  - causal inference
+  - heterogeneous treatment effects
+  - double machine learning
+  - drinking water nitrate
+authors:
+  - family-names: Jamett Rojas
+    given-names: Jaime
+    orcid: "https://orcid.org/0009-0006-1610-843X"
+    affiliation: "Universidad de Valparaíso"
+  - family-names: Meléndez Rojas
+    given-names: Patricio
+    orcid: "https://orcid.org/0000-0001-6967-8643"
+    affiliation: "Universidad de Valparaíso"
+  - family-names: Collao Ferrada
+    given-names: Ximena
+    orcid: "https://orcid.org/0000-0002-1782-2006"
+    affiliation: "Universidad de Valparaíso"
+  - family-names: Jeria Madariaga
+    given-names: Álvaro
+    affiliation: "Universidad de Valparaíso"
+  - family-names: Montenegro Quiroga
+    given-names: Virginia
+    affiliation: "Secretaría Regional Ministerial de Salud de Valparaíso"
+  - family-names: Vidal Amaya
+    given-names: Oscar
+    affiliation: "Secretaría Regional Ministerial de Salud de Valparaíso"
+  - family-names: Veloz Baeza
+    given-names: Alejandro
+    orcid: "https://orcid.org/0000-0001-9394-6660"
+    affiliation: "Universidad de Valparaíso"
