@@ -26,6 +26,7 @@ analysis/
   mi_blp.py                  adapted BLP/GATES tests on each imputed data set (Table 3)
   plasmode_blp_mi.py         plasmode size and power of the BLP/GATES tests (Table 3)
 results/                     aggregated outputs reported in the article (CSV)
+data/                        synthetic data set with the structure of the real one (no real measurements)
 ```
 
 ## Data
@@ -36,7 +37,17 @@ To run the analyses, place the development matrix, the source panel and the prof
 
 The files in `results/` contain only aggregated quantities (errors, test statistics, p-values, summaries over profiles); they contain no system identifiers or individual measurements.
 
-## Running
+## Running on the synthetic data
+
+```bash
+export TSC_SYNTHETIC=data/synthetic_development_data.csv
+python analysis/run_equivalent_basis.py 1
+python analysis/mi_boot.py point
+```
+
+The synthetic data exercise the full pipeline but do not reproduce the article's numbers (see `data/README.md`).
+
+## Running on the real data
 
 ```bash
 export TSC_MODEL_DIR=/path/to/model_dir_with_data   # default: engine/model_dir

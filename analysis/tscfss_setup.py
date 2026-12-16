@@ -23,9 +23,20 @@ print("sklearn", sklearn.__version__)
 spec = importlib.util.spec_from_file_location("f29c11k", ENG); eng = importlib.util.module_from_spec(spec)
 sys.modules["f29c11k"] = eng; spec.loader.exec_module(eng)
 outcome = "P1_PRECIP_NITRATOS"; binding = eng.F29_C11G_MODEL_BINDINGS[outcome]
-mat = eng._f29_c10n_materialize_one_matrix(matrix_path=ROOT / binding["matrix_relative_path"], outcome_id=outcome,
-                                           expected=eng.F29_C10M_OUTER_2025[outcome], verify_file_hash=True)
-dev = mat.pop("dataframe"); feat = list(eng.F29_C11G_FEATURE_ORDER)
+SYN = os.environ.get("TSC_SYNTHETIC")   # path to data/synthetic_development_data.csv to run without the real data
+if SYN:
+    _s = pd.read_csv(SYN)
+    dev = pd.DataFrame({"ID_SSR": _s["system"], "A_factual": _s["precip_365d_mm"],
+                        "Y_observed": np.log1p(np.where(_s["censored"], _s["censoring_limit_mg_L"], _s["nitrate_mg_L_NO3"])),
+                        "m6_time_year_centered": _s["year"] - 2023,
+                        "m6_time_month_sin": np.sin(2 * np.pi * _s["month"] / 12), "m6_time_month_cos": np.cos(2 * np.pi * _s["month"] / 12),
+                        "m6_static_lon": _s["lon"], "m6_static_lat": _s["lat"], "m6_static_log_arr": _s["log_connections"]})
+    print("SYNTHETIC DATA:", SYN)
+else:
+    mat = eng._f29_c10n_materialize_one_matrix(matrix_path=ROOT / binding["matrix_relative_path"], outcome_id=outcome,
+                                               expected=eng.F29_C10M_OUTER_2025[outcome], verify_file_hash=True)
+    dev = mat.pop("dataframe")
+feat = list(eng.F29_C11G_FEATURE_ORDER)
 x = dev.loc[:, feat].to_numpy(float); a = dev["A_factual"].to_numpy(float); y = dev["Y_observed"].to_numpy(float)
 grp = dev["ID_SSR"].astype(str).to_numpy(); grp_ = grp
 seed = int(eng._f29_c10s_seed(outcome))

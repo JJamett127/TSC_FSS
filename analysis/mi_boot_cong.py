@@ -6,22 +6,31 @@ exec(open(pathlib.Path(__file__).with_name("tscfss_setup.py")).read())
 OUT = OUTROOT / "mi_boot_cong"; OUT.mkdir(parents=True, exist_ok=True)
 grp_ = groups if "groups" in globals() else grp
 
-# censoring flags from the source panel
-P = ROOT / "PRE_TSC_AGUA_090726_OUT/data/paneles_causales_m6_finales/m6_p1_precip_nitratos_final.csv"  # not distributed
-src = pd.read_csv(P, low_memory=False)
-src["date"] = pd.to_datetime(src["fecha_muestra_iso"], errors="coerce").dt.date.astype(str)
-src["Y"] = pd.to_numeric(src["valor"], errors="coerce").round(4)
-dv = dev[["m1_row_id", "ID_SSR", "sample_date", "Y_observed"]].copy()
-dv["date"] = pd.to_datetime(dv["sample_date"], errors="coerce").dt.date.astype(str)
-dv["Y"] = np.expm1(dv["Y_observed"]).round(4)
-m = dv.merge(src[["ID_SSR", "date", "Y", "valor_original"]], on=["ID_SSR", "date", "Y"], how="left")
-m["vo"] = m["valor_original"].astype(str)
-flag = m.groupby("m1_row_id")["vo"].agg(lambda s: "<12" if (s == "<12").any() else ("<3,4" if (s == "<3,4").any() else "m")).reindex(dev.m1_row_id)
+# censoring flags from the source panel (or from the synthetic data set)
+if SYN:
+    flag = pd.Series(np.where(_s["censored"] & (_s["censoring_limit_mg_L"] == 12), "<12", np.where(_s["censored"], "<3,4", "m")))
+else:
+    P = ROOT / "PRE_TSC_AGUA_090726_OUT/data/paneles_causales_m6_finales/m6_p1_precip_nitratos_final.csv"  # not distributed
+    src = pd.read_csv(P, low_memory=False)
+    src["date"] = pd.to_datetime(src["fecha_muestra_iso"], errors="coerce").dt.date.astype(str)
+    src["Y"] = pd.to_numeric(src["valor"], errors="coerce").round(4)
+    dv = dev[["m1_row_id", "ID_SSR", "sample_date", "Y_observed"]].copy()
+    dv["date"] = pd.to_datetime(dv["sample_date"], errors="coerce").dt.date.astype(str)
+    dv["Y"] = np.expm1(dv["Y_observed"]).round(4)
+    m = dv.merge(src[["ID_SSR", "date", "Y", "valor_original"]], on=["ID_SSR", "date", "Y"], how="left")
+    m["vo"] = m["valor_original"].astype(str)
+    flag = m.groupby("m1_row_id")["vo"].agg(lambda s: "<12" if (s == "<12").any() else ("<3,4" if (s == "<3,4").any() else "m")).reindex(dev.m1_row_id)
 cen12 = (flag == "<12").to_numpy(); cen34 = (flag == "<3,4").to_numpy(); cen = cen12 | cen34
 Y = np.expm1(y); LIM = np.where(cen12, 12.0, np.where(cen34, 3.4, np.nan)); U = np.log1p(LIM)
 print("censored", cen12.sum(), cen34.sum(), flush=True)
 
-prof = pd.read_csv(os.environ.get("TSC_PROFILES", ROOT / "tsc_rules_profiles.csv"))  # profile grid, not distributed.drop_duplicates(["ID_SSR", "reference_month"]).reset_index(drop=True)
+if SYN:
+    _g = pd.read_csv(pathlib.Path(SYN).with_name("synthetic_profile_grid.csv"))
+    prof = pd.DataFrame({"ID_SSR": _g["system"], "reference_month": _g["reference_month"], "m6_time_year_centered": 0.0,
+                         "m6_time_month_sin": np.sin(2 * np.pi * _g["reference_month"] / 12), "m6_time_month_cos": np.cos(2 * np.pi * _g["reference_month"] / 12),
+                         "m6_static_lon": _g["lon"], "m6_static_lat": _g["lat"], "m6_static_log_arr": _g["log_connections"]})
+else:  # profile grid of the article, not distributed
+    prof = pd.read_csv(os.environ.get("TSC_PROFILES", ROOT / "tsc_rules_profiles.csv")).drop_duplicates(["ID_SSR", "reference_month"]).reset_index(drop=True)
 xref = prof[feat].to_numpy(float)
 QL = {"Q10": 63.621, "Q50": 120.237, "Q90": 224.234}
 LEAF = max(3, min(10, len(y) // 25))
