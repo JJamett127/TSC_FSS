@@ -3,6 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "TSC_FSS: code and aggregated results for a causal model based on Takagi-Sugeno fuzzy rules for heterogeneous exposure effects, applied to drinking water nitrate"
 type: software
 version: 1.0.0
+doi: 10.5281/zenodo.25306410
 date-released: 2026-12-16
 license: MIT
 repository-code: "https://github.com/JJamett127/TSC_FSS"
