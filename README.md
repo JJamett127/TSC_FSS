@@ -31,6 +31,7 @@ analysis/
   plasmode_blp_mi.py         plasmode size and power of the BLP/GATES tests (Table 3)
   fuzzy_increment_1df.py     directional one-degree-of-freedom test of the fuzzy increment, CR2 variance (Supplementary Table S11)
   sensitivity_application.py exposure support, random-intercept imputation, spatial bootstrap (Supplementary Section S9, Table S12)
+  sensitivity_rules_width.py sensitivity of the fuzzy increment to R and h (Supplementary Table S13)
 results/                     aggregated outputs reported in the article (CSV)
 data/                        synthetic data set with the structure of the real one (no real measurements)
 ```
@@ -65,7 +66,7 @@ python analysis/mi_boot.py boot 0 999                # Table 4, bootstrap interv
 IMP=0 python analysis/mi_blp.py                      # BLP/GATES on imputed data set 0
 ```
 
-`split_wald.py` defines the functions of the fuzzy-increment test and is executed after `tscfss_setup.py`. `fuzzy_increment_1df.py` and `sensitivity_application.py` are executed in the same way, after the library part of `mi_boot.py`; `sensitivity_application.py` selects its analysis with `MODE` (`positivity`, `mixed`, `spatial`) and the number of bootstrap replicates with `B`. The sensitivity to the number of rules and the membership width (Supplementary Table S13) uses the direct solver `fit_rh` of `fuzzy_increment_1df.py`.
+`split_wald.py` defines the functions of the fuzzy-increment test and is executed after `tscfss_setup.py`. `fuzzy_increment_1df.py` and `sensitivity_application.py` are executed in the same way, after the library part of `mi_boot.py`; `sensitivity_application.py` selects its analysis with `MODE` (`positivity`, `mixed`, `spatial`) and the number of bootstrap replicates with `B`. `sensitivity_rules_width.py` (Supplementary Table S13) is executed after `fuzzy_increment_1df.py`, whose direct solver `fit_rh` it uses.
 
 Software used for the article: Python 3.13, NumPy 2.5.3, SciPy 1.18.1, pandas 3.0.5, scikit-learn 1.6.1, EconML 0.16.0 (causal forest comparator). Results depend on the scikit-learn version through the Extra Trees nuisance models.
 
