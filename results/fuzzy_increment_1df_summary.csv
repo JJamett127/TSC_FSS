@@ -1,0 +1,10 @@
+study,setting,n,rej05,rej10,med_p
+plasmode,fitted,40,0.0,0.0,0.8168543784987008
+plasmode,null,40,0.0,0.0,0.902235321149292
+plasmode,triple,40,0.0,0.075,0.47835772648304886
+semisynthetic,antagonistic,20,0.35,0.4,0.24456826038251883
+semisynthetic,linear,20,0.1,0.1,0.7552127092160479
+semisynthetic,stable_nonlinear,20,0.45,0.55,0.08714458411305981
+semisynthetic,support_shift,20,0.6,0.65,0.03062399502599935
+observed,MI (20 imputations),20,0.0,0.0,0.9584801406907821
+observed,at_limit,1,0.0,0.0,0.7949176137028792

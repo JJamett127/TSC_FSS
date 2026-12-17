@@ -1,0 +1,17 @@
+,value
+n,528.0
+systems,145.0
+sd_A,61.612483002108874
+sd_A_resid,42.979594884546096
+R2_oof_m,0.5133830721907968
+between_system_share_of_resid_var,0.40656786543939455
+R2_system_and_month_FE,0.9488087066645389
+share_profiles_Q10_Q50_within_1.0sd,0.0
+share_profiles_Q10_Q90_within_1.0sd,0.0
+share_profiles_Q10_Q50_within_1.5sd,0.09326710816777042
+share_profiles_Q10_Q90_within_1.5sd,0.04966887417218543
+share_profiles_Q10_Q50_within_2.0sd,0.7350993377483444
+share_profiles_Q10_Q90_within_2.0sd,0.456401766004415
+median_profile_sd_A,46.176911150086724
+median_abs_z_Q10,1.8319697217182207
+median_abs_z_Q50,0.5808596934071233
