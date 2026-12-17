@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25306410.svg)](https://doi.org/10.5281/zenodo.25306410)
 
-Archived in Zenodo: version 1.0.0, https://doi.org/10.5281/zenodo.25306411 (all versions: https://doi.org/10.5281/zenodo.25306410).
+Archived in Zenodo: version 1.1.0, https://doi.org/10.5281/zenodo.25331660 (version 1.0.0: https://doi.org/10.5281/zenodo.25306411) (all versions: https://doi.org/10.5281/zenodo.25306410).
 
 Code and aggregated results for the article
 
