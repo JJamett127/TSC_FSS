@@ -1,6 +1,5 @@
-# Benchmark B2: semi-synthetic recovery with the final observed-data pipeline (run inside the kernel after setup).
-# Generator follows Eqs. (15)-(17) of the manuscript on the 528 development profiles, plus two mechanisms
-# that are nonlinear in the exposure. Targets: profile-specific average derivative E[dV/dA | xi].
+# Evaluation on simulated data with the pipeline used for the observed data (executed after tscfss_setup.py).
+# Simulated rainfall and nitrate for the 528 development profiles, in the seven conditions of the main Table 1. Targets: profile-specific average derivative E[dV/dA | xi].
 import numpy as np, pandas as pd
 from scipy import stats
 from sklearn.preprocessing import SplineTransformer, StandardScaler

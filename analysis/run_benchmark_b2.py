@@ -1,4 +1,4 @@
-"""Benchmark B2 (Table 2, Fig. 2): 7 conditions x 25 replicates on the 528 development profiles.
+"""Evaluation on simulated data (main Table 3): 7 conditions x 25 replicates on the 528 development profiles.
 
 Usage: python run_benchmark_b2.py   (needs the development data; see README)
 """

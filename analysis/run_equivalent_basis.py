@@ -1,4 +1,4 @@
-"""Memberships versus non-fuzzy bases of the same antecedent variables (Supplementary Table S8)
+"""Memberships versus non-fuzzy bases of the same antecedent variables (Supplementary Table S5)
 and versus unnormalized Gaussian bumps (main text).
 
 Usage: python run_equivalent_basis.py [replicates]

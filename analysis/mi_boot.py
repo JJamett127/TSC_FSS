@@ -1,3 +1,8 @@
+"""Multiple imputation of left-censored nitrate and point estimates (20 imputed data sets).
+
+Usage: python mi_boot.py point
+The other scripts execute this file with mode "lib" to reuse its functions. The bootstrap is in bootstrap_systems.py.
+"""
 import json, os, pathlib, time, sys
 import numpy as np, pandas as pd
 from scipy import optimize, stats
@@ -30,7 +35,12 @@ if SYN:
                          "m6_time_month_sin": np.sin(2 * np.pi * _g["reference_month"] / 12), "m6_time_month_cos": np.cos(2 * np.pi * _g["reference_month"] / 12),
                          "m6_static_lon": _g["lon"], "m6_static_lat": _g["lat"], "m6_static_log_arr": _g["log_connections"]})
 else:  # profile grid of the article, not distributed
-    prof = pd.read_csv(os.environ.get("TSC_PROFILES", ROOT / "tsc_rules_profiles.csv")).drop_duplicates(["ID_SSR", "reference_month"]).reset_index(drop=True)
+    prof = pd.read_csv(os.environ.get("TSC_PROFILES", ROOT / "tsc_rules_profiles.csv"))
+    if "outcome_id" in prof: prof = prof[prof["outcome_id"] == outcome]
+    prof = prof.drop_duplicates(["ID_SSR", "reference_month"]).reset_index(drop=True)
+    # profiles within the range of the development data; the tolerance keeps values equal to a limit up to rounding
+    _p = prof[feat].to_numpy(float)
+    prof = prof[np.all((_p >= x.min(0) - 1e-9) & (_p <= x.max(0) + 1e-9), axis=1)].reset_index(drop=True)
 xref = prof[feat].to_numpy(float)
 QL = {"Q10": 63.621, "Q50": 120.237, "Q90": 224.234}
 LEAF = max(3, min(10, len(y) // 25))
@@ -94,19 +104,3 @@ if mode == "point":
         G.append(g); [C[q].append(conc[q]) for q in QL]; [T[c].append(t[c]) for c in T]
     np.savez(OUT / "point.npz", G=np.array(G), **{f"C_{q}": np.array(C[q]) for q in QL}, **{f"T_{c}": np.array(T[c]) for c in T})
     print("point done", flush=True)
-elif mode == "boot":
-    b0, b1 = int(sys.argv[2]), int(sys.argv[3])
-    systems = np.unique(grp_)
-    for b in range(b0, b1):
-        r = np.random.default_rng([20261215, b])
-        draw = r.choice(systems, size=len(systems), replace=True)
-        idx = np.concatenate([np.where(grp_ == s)[0] for s in draw])
-        lab = np.concatenate([np.repeat(f"{s}_{j}", (grp_ == s).sum()) for j, s in enumerate(draw)])
-        try:
-            Yk = impute(Y[idx], x[idx], a[idx], cen[idx], U[idx], r)
-            g, conc, t = summarise(*fit_predict(Yk, x[idx], a[idx], lab))
-        except Exception as e:
-            print("fail", b, type(e).__name__, str(e)[:120], flush=True); continue
-        np.savez(OUT / f"boot_{b:04d}.npz", g=g, **{f"C_{q}": conc[q] for q in QL}, **{f"T_{c}": t[c] for c in t})
-        if b % 25 == 0: print("boot", b, time.strftime("%H:%M:%S"), flush=True)
-    print("boot done", b0, b1, flush=True)

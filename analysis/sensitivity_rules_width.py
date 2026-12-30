@@ -1,8 +1,8 @@
-"""Sensitivity of the fuzzy increment to the number of rules R and the membership width h (Supplementary Table S13).
+"""Sensitivity of the fuzzy increment to the number of rules R and the membership width h (Supplementary Table S10).
 
 Executed after tscfss_setup.py, the library part of mi_boot.py, the generator part of bench_b2.py
 (up to `def rlearner_splines`) and fuzzy_increment_1df.py (for the direct solver fit_rh), as in
-fuzzy_increment_1df.py. PART selects `benchmark` (semi-synthetic data) or `observed` (imputed data sets).
+fuzzy_increment_1df.py. PART selects `benchmark` (simulated data) or `observed` (imputed data sets).
 Writes sensitivity_R_h_benchmark.csv, sensitivity_R_h_audit.csv and sensitivity_R_h_observed.csv to RES.
 """
 import os, time, pathlib
